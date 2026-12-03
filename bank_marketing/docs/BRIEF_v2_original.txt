@@ -1,0 +1,216 @@
+1. **Antes de escribir código**, lee el brief completo (está debajo) y respóndeme con: (a) un resumen del protocolo en 10 líneas con tus palabras, (b) una lista de ambigüedades o puntos que no se puedan implementar tal cual (por ejemplo, incompatibilidades entre versiones de librerías). No empieces a programar hasta que yo confirme.
+2. **Un script a la vez**, en el orden del brief (01 a 08). Después de cada script, dime qué debo ejecutar y qué salida esperar, y espera mi confirmación antes de pasar al siguiente.
+3. **El brief manda.** No cambies hiperparámetros, escenarios, métricas ni semillas por tu cuenta. Si crees que algo está mal, propónmelo y explica por qué, pero no lo cambies en silencio.
+4. **No inventes resultados.** Nunca escribas cifras de ejemplo como si fueran reales. Toda cifra que me des debe salir de un archivo que se haya generado al ejecutar el código.
+5. Si algo falla o una verificación no coincide (por ejemplo, la distribución de clases), **detente y avísame** en vez de seguir.
+
+## Pruebas obligatorias que debe incluir el código
+Quiero `assert` o chequeos explícitos que se ejecuten solos:
+- Después de deduplicar y particionar: ningún índice de test aparece en train, y no hay filas duplicadas entre ambos.
+- El test no se carga ni se usa en ningún script hasta el momento de la evaluación final (ni para elegir umbrales, ni para escalar, ni para SMOTENC).
+- SMOTENC y el escalado están dentro de un `imblearn.pipeline.Pipeline` aplicado solo al train de cada fold; la validación del fold nunca es remuestreada.
+- Para los escenarios con umbral: el umbral se calcula solo con probabilidades out-of-fold; el modelo final se reentrena con todo el train y se evalúa en test una sola vez.
+- El número de filas de `metrics_raw.csv` coincide con lo esperado en el brief (500 de CV + 20 de test).
+- Todas las semillas son 42 y quedan registradas; `requirements.txt` con versiones.
+
+## Qué debes entregarme al final
+- El código en la estructura de carpetas del brief, con un `README.md` que explique cómo reproducir todo con un solo comando por script.
+- Un resumen en texto plano de los resultados principales (tablas T2 y T3, y T8 de ablación) **copiado de los CSV generados**, para que yo pueda redactar el artículo.
+- Una lista corta de **limitaciones y advertencias** que notaste (por ejemplo, intervalos anchos por pocos positivos en test, o diferencias entre CV y test).
+
+## Contexto que no debes olvidar
+- Es una **evaluación comparativa**, no un método nuevo. No escribas afirmaciones de novedad en comentarios ni en el README.
+- El dataset es UCI Online Shoppers Purchasing Intention (CC BY 4.0). Hay duplicados que deben eliminarse antes de particionar.
+- La métrica principal es AUC-PR; la accuracy no se usa para decidir.
+- Si sugieres una librería nueva, dime por qué y verifica que sea compatible con las versiones del brief.
+
+---
+
+# BRIEF TÉCNICO (v2.0)
+
+# Brief técnico (versión 2.0, corregida)
+## Evaluación comparativa de estrategias para el desbalance de clases en la predicción de intención de compra online (UCI Online Shoppers)
+
+| Campo | Valor |
+|---|---|
+| Redacción del paper | [nombre] |
+| Código | [nombre del compañero] |
+| Destino | Journal of Algorithms & Computational Technology (Sage, acceso abierto, Q3; figura en la lista de revistas con descuento de APC de la universidad) |
+| Plazo | 4 semanas |
+| Versión | 2.0 (reemplaza a la 1.0) |
+
+**Fuente de verdad:** este documento. Si algo es ambiguo, se pregunta antes de improvisar. Cambiar el protocolo a mitad de camino rompe la reproducibilidad.
+
+---
+
+## 1. Contexto y alcance
+
+El dataset UCI Online Shoppers Purchasing Intention (12,330 sesiones; 15.5% terminan en compra) está desbalanceado. Se comparan tres estrategias conocidas: **pesos de clase**, **SMOTE** y **ajuste de umbral**, sobre dos modelos (regresión logística y XGBoost).
+
+**Este trabajo NO propone un método nuevo y NO afirma ser el primero en comparar estas estrategias** (existen proyectos y trabajos que ya comparan partes de ellas en este mismo dataset). Su aporte es una **evaluación comparativa controlada y reproducible**: mismo protocolo para todos los escenarios, control de fuga de información, intervalos de confianza e inferencia estadística válida.
+
+### Preguntas de investigación
+- **P1.** ¿Cómo cambian los pesos de clase y SMOTE el AUC-PR respecto al modelo base?
+- **P2.** ¿Cómo cambia el ajuste de umbral el F1 y el recall de la clase compradora respecto al umbral 0.5?
+- **P3.** ¿Cuánto depende el desempeño de la variable `PageValues`? (ablación)
+- **P4.** ¿Es estable el ranking de variables (SHAP) entre escenarios?
+
+> Nota conceptual para el paper: el AUC-PR y el AUC-ROC **no dependen del umbral**, así que el ajuste de umbral no puede cambiarlos. Pesos de clase y SMOTE cambian el modelo y por tanto sí pueden cambiar el AUC-PR. Por eso P1 se mide con AUC-PR y P2 con F1/recall.
+
+---
+
+## 2. Dataset
+
+**Archivo:** `data/online_shoppers_intention.csv` (12,330 filas, 18 columnas). Fuente: UCI, licencia CC BY 4.0, DOI 10.24432/C5F88Q. Citar el dataset y el artículo de Sakar et al. (2019).
+
+**Verificación inicial (parar y avisar si no coincide):**
+- Antes de deduplicar: 12,330 filas; 10,422 negativos (84.5%) y 1,908 positivos (15.5%).
+- **Eliminar duplicados exactos** (hay alrededor de 125). Reportar cuántos son y la distribución después. Se espera cerca de 12,205 filas y 15.6% de positivos (cifra tomada de un repositorio público: **confirmarla ejecutando el código**, no copiarla).
+- Verificar codificación de `Revenue` (True/False o 1/0) y nulos (UCI indica ninguno).
+
+**Tipos de variable:**
+- Numéricas: `Administrative`, `Administrative_Duration`, `Informational`, `Informational_Duration`, `ProductRelated`, `ProductRelated_Duration`, `BounceRates`, `ExitRates`, `PageValues`, `SpecialDay`.
+- **Categóricas nominales (one-hot obligatorio):** `Month`, `VisitorType`, `OperatingSystems`, `Browser`, `Region`, `TrafficType`. Los últimos cuatro vienen como números pero son **códigos, no cantidades**: tratarlos como numéricos en la regresión logística no tiene sentido.
+- Binaria: `Weekend` → 0/1.
+
+---
+
+## 3. Diseño experimental
+
+### 3.1 Partición
+1. Deduplicar **antes** de particionar (si no, un duplicado puede caer en train y test).
+2. Holdout 80/20 estratificado por `Revenue`, `random_state=42`. Guardar `data/train.csv` y `data/test.csv`.
+3. **Test intocable** hasta la evaluación final (un solo uso).
+4. Validación en train: `RepeatedStratifiedKFold(n_splits=5, n_repeats=5, random_state=42)` → 25 pares train/validación.
+
+### 3.2 Modelos (mismos hiperparámetros en todos los escenarios)
+```
+LogisticRegression(max_iter=1000, solver='lbfgs', random_state=42)
+XGBClassifier(n_estimators=300, max_depth=4, learning_rate=0.05, subsample=0.9,
+              colsample_bytree=0.9, random_state=42, eval_metric='aucpr')
+```
+- No usar `use_label_encoder` (obsoleto en XGBoost 2.x, genera advertencias).
+- Con pesos de clase: LR `class_weight='balanced'`; XGB `scale_pos_weight = n_neg/n_pos` **recalculado con el y_train de cada fold** (por eso el CV se programa con un bucle manual, no con `cross_validate`).
+- Sin tuning de hiperparámetros. Si se quiere, grid pequeño anidado, solo con datos de train.
+
+### 3.3 Escenarios (5) y factor de ablación
+
+| # | Nombre | Descripción |
+|---|---|---|
+| 1 | `baseline` | Sin tratamiento, umbral 0.5 |
+| 2 | `class_weights` | Pesos de clase, umbral 0.5 |
+| 3 | `smote` | SMOTENC solo en el train de cada fold, umbral 0.5 |
+| 4 | `cw_threshold` | Pesos de clase + umbral ajustado |
+| 5 | `smote_threshold` | SMOTENC + umbral ajustado |
+
+**Factor de ablación:** cada escenario se corre **con** y **sin** `PageValues`. Motivo: por la definición del dataset, `PageValues` es el valor promedio de las páginas vistas antes de una transacción, y puede filtrar información del target. Total: 2 modelos × 5 escenarios × 2 variantes = 20 combinaciones (barato en datos tabulares).
+
+### 3.4 Pipeline anti-fuga (obligatorio)
+Todo el preprocesamiento y el remuestreo viven **dentro** del fold de entrenamiento:
+
+```
+OrdinalEncoder (solo categóricas → códigos enteros)
+  → SMOTENC(categorical_features=<índices de las categóricas>, random_state=42)   # solo escenarios 3 y 5
+  → OneHotEncoder (categóricas) + StandardScaler (numéricas, solo para LR)
+  → modelo
+```
+- Usar `imblearn.pipeline.Pipeline` (no el de scikit-learn, que no admite remuestreo).
+- SMOTE clásico genera valores fraccionarios en variables dummy; por eso **SMOTENC**.
+- Esquema orientativo: verificar que los índices de columnas coincidan tras cada transformación.
+
+### 3.5 Ajuste de umbral (escenarios 4 y 5)
+1. En cada fold, entrenar y obtener probabilidades **solo en el fold de validación** (sin SMOTE).
+2. Juntar las probabilidades out-of-fold de los 25 pares de un mismo repeat y elegir **un único umbral** que maximice F1 sobre esas predicciones (`precision_recall_curve`). Reportar el umbral y su variabilidad entre repeats.
+3. **Reentrenar con todo el train** (con el tratamiento del escenario) y evaluar **una sola vez** en test con ese umbral.
+4. Nunca elegir el umbral mirando test.
+
+> Corrección respecto a la v1.0: el promedio de umbrales de 5 modelos no define qué modelo se evalúa en test. Aquí el modelo final es único (reentrenado en todo el train).
+
+### 3.6 Métricas
+Por modelo × escenario × variante × fold:
+- **Independientes del umbral:** `auc_pr` (`average_precision_score`, **métrica primaria**), `auc_roc`.
+- **Dependientes del umbral:** `f1`, `precision`, `recall`, `mcc` (clase positiva).
+- `brier` (probabilidades). Interpretar con cuidado: pesos de clase y SMOTE distorsionan la calibración, así que un Brier peor no implica peor ranking.
+- Referencia de línea base trivial: un clasificador que siempre dice "no compra" acierta cerca de 84.5% (por eso no se usa accuracy).
+
+CV: media ± DE sobre los 25 pares. Test: una vez al final.
+
+### 3.7 Estadística (reemplaza la sección 4.6 de la v1.0)
+- **Bootstrap pareado en test** (2,000 remuestreos, misma muestra para todos los escenarios): IC 95% de AUC-PR, AUC-ROC y F1, y IC 95% de la **diferencia contra baseline**.
+- **McNemar** sobre predicciones binarias en test, **escenario vs baseline** (no todos contra todos), con corrección de Holm. Reportar p crudo y ajustado.
+- **Comparación en CV:** prueba t corregida de Nadeau-Bengio sobre las diferencias de AUC-PR entre pares del 5×5, escenario vs baseline, con Holm.
+- **Se eliminan:** DeLong (compara AUC-ROC, no AUC-PR), Wilcoxon con 5 folds (con 5 pares el p-valor mínimo es 0.0625, nunca sale significativo) y la comparación por subgrupos (T8) para acotar el alcance.
+- El test tiene ~2,400 filas y ~380 positivos: señalar en el paper que los intervalos serán anchos.
+
+### 3.8 SHAP
+- XGBoost: `shap.TreeExplainer`. LR: `shap.LinearExplainer` (con masker).
+- Calcular sobre test, por escenario sin umbral (1, 2 y 3; el umbral no cambia el modelo).
+- Sumar los valores SHAP de las columnas one-hot de una misma variable original antes de rankear.
+- Comparar rankings entre escenarios (correlación de Spearman entre rankings) y dependence plot de `PageValues` (XGBoost, mejor escenario).
+
+---
+
+## 4. Entregables
+
+**Tablas (`results/tables/`)**
+
+| ID | Contenido |
+|---|---|
+| T1 | Resumen del dataset (filas, duplicados eliminados, distribución de clases, nulos) |
+| T2 | Métricas CV y test, LR, por escenario y variante (media ± DE) |
+| T3 | Ídem para XGBoost |
+| T4 | IC 95% bootstrap (valores y diferencias vs baseline) |
+| T5 | McNemar vs baseline (p crudo y Holm) |
+| T6 | Prueba t corregida en CV vs baseline (p crudo y Holm) |
+| T7 | Umbrales elegidos por escenario y su variabilidad |
+| T8 | Ablación: con vs sin `PageValues` |
+
+**Figuras (PNG 300 dpi, `results/figures/`)**
+
+| ID | Contenido |
+|---|---|
+| F1–F2 | F1 / recall / precision vs umbral (LR y XGB) |
+| F3–F4 | Top 10 variables SHAP, baseline vs pesos vs SMOTE (LR y XGB) |
+| F5 | Dependence plot de `PageValues` |
+| F6 | AUC-PR con IC 95% por escenario y variante |
+
+**Datos crudos:** `results/metrics_raw.csv` (columnas: `modelo, escenario, variante, repeat, fold, set, auc_pr, auc_roc, f1, precision, recall, mcc, brier, threshold`) y `results/stats_raw.csv`. Filas esperadas: CV = 2 × 5 × 2 × 25 = 500; test = 2 × 5 × 2 = 20.
+
+---
+
+## 5. Reglas críticas (su violación invalida el estudio)
+1. Deduplicar antes de particionar.
+2. SMOTENC y todo preprocesamiento solo dentro del train de cada fold; nunca en validación ni en test.
+3. Umbral elegido con predicciones out-of-fold; test se usa una vez, con el modelo final reentrenado.
+4. Semilla 42 en partición, CV, SMOTE, modelos y bootstrap.
+5. Mismos hiperparámetros en todos los escenarios; solo cambia el tratamiento del desbalance.
+6. Reportar siempre media ± DE o IC, nunca un solo número.
+7. No tunear con test.
+8. Guardar `requirements.txt` con versiones y no borrar los CSV crudos.
+
+## 6. Pipeline de scripts
+`01_load_eda` (carga, duplicados, split, T1) → `02_baseline` → `03_class_weights` → `04_smote` → `05_threshold` (T7, F1–F2) → `06_shap` (F3–F5) → `07_stats` (T4–T6, F6) → `08_tables` (T2, T3, T8).
+
+## 7. Librerías
+python ≥ 3.10, pandas, numpy, scikit-learn ≥ 1.3, xgboost ≥ 2.0, imbalanced-learn ≥ 0.11, shap, scipy, statsmodels, matplotlib, seaborn. (Se elimina `scikit-posthocs`.)
+
+## 8. Qué NO hacer
+- No afirmar novedad ("nadie lo ha hecho"). Redactar el aporte como evaluación controlada y reproducible.
+- No usar accuracy como métrica principal.
+- No añadir modelos ni escenarios fuera de lo definido.
+- No generalizar: es un solo dataset, un solo sitio y un solo año. Declararlo como limitación.
+
+## 9. Lo que debe cuidar el redactor
+- Antecedentes: citar a Sakar et al. (2019) y buscar 5–6 estudios verificables sobre desbalance de clases y sobre este dataset (verificar cada referencia contra la fuente).
+- Limitaciones a declarar: un solo dataset, sin validación externa, posible fuga por `PageValues`, test pequeño (~380 positivos), calibración alterada por SMOTE y pesos.
+- Antes de enviar: revisar normas de autores de la revista y su política de uso de IA.
+
+## 10. Checklist de entrega
+- [ ] T1–T8 y F1–F6 generados y revisados
+- [ ] `metrics_raw.csv` con 500 filas CV + 20 filas test
+- [ ] `stats_raw.csv` con bootstrap, McNemar y prueba t corregida
+- [ ] Verificado: duplicados eliminados antes del split
+- [ ] Verificado: SMOTENC solo dentro del train de cada fold
+- [ ] Verificado: umbral elegido sin tocar test; modelo final reentrenado en todo el train
+- [ ] README de reproducción y `requirements.txt`
+- [ ] Sin advertencias extrañas en los scripts

@@ -1,0 +1,58 @@
+{
+  "blocked_attempts": [],
+  "input_metrics_sha256": "ecfa7a5414fbabf2ee8d3595b896933bdb1be85aeebde0444287f4bc61f01027",
+  "models_loaded": 0,
+  "output_sha256": {
+    "results/REPRODUCIBILITY_CHECKLIST.md": "2783b4200ba2b4971ae5fc5d6473acb5a627a6d0216992a10e2464f673e7336e",
+    "results/RESULTADOS_PARA_ARTICULO.md": "f2cb0982e1b2db63120eb15bce2934e8b6fa80f273b4b962baf8a64e555b4204",
+    "results/tables/T2_LR_metrics.csv": "f8643d976997e5cc9e931c48acd3ad778af29079392cc7195e47e1d0bc99cb4c",
+    "results/tables/T3_XGB_metrics.csv": "4135161eea265c60ee84af036c72685e061130505a4a6f3c3edddaeb0c3b5b54",
+    "results/tables/T8_duration_ablation.csv": "f1a420150bbdf77079a203ae166e344ca86be35d7741dc0160274962f02e83b6"
+  },
+  "predictions_open_count": 0,
+  "protocol_complete": true,
+  "raw_data_open_count": 0,
+  "run_signature": {
+    "machine": "AMD64",
+    "packages": {
+      "cloudpickle": "3.1.0",
+      "contourpy": "1.3.0",
+      "cycler": "0.12.1",
+      "fonttools": "4.54.1",
+      "imbalanced-learn": "0.12.4",
+      "joblib": "1.4.2",
+      "kiwisolver": "1.4.7",
+      "llvmlite": "0.43.0",
+      "matplotlib": "3.9.2",
+      "numba": "0.60.0",
+      "numpy": "1.26.4",
+      "packaging": "24.1",
+      "pandas": "2.2.3",
+      "pillow": "11.0.0",
+      "pyparsing": "3.2.0",
+      "python-dateutil": "2.9.0.post0",
+      "pytz": "2024.2",
+      "scikit-learn": "1.5.2",
+      "scipy": "1.14.1",
+      "shap": "0.46.0",
+      "six": "1.16.0",
+      "slicer": "0.0.8",
+      "threadpoolctl": "3.5.0",
+      "tqdm": "4.66.5",
+      "tzdata": "2024.2",
+      "xgboost": "2.1.4"
+    },
+    "platform": "Windows",
+    "python": "3.12.10",
+    "requirements_sha256": "dfdf6e036eccee0a37cced14dbe24b8e90e043192d711d8072a193ed7adfd735",
+    "script_sha256": "3600a9ce67e1be2794f49e7ac32038ee5eef613c72821e144c525681b4484dc1",
+    "stage07_manifest_sha256": "ff4a32d9554b2984461235bac6b702dbbc8e07b8c98a8ce877f5928d4d583e0e"
+  },
+  "stage": "08_tables",
+  "status": "PASS",
+  "table_rows": {
+    "T2": 12,
+    "T3": 12,
+    "T8": 84
+  }
+}

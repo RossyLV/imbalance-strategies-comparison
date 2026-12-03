@@ -1,0 +1,8 @@
+# Amplia exactamente el entorno del paso 05 para explicabilidad SHAP.
+-r requirements_05.txt
+shap==0.46.0
+numba==0.60.0
+llvmlite==0.43.0
+slicer==0.0.8
+cloudpickle==3.1.0
+tqdm==4.66.5

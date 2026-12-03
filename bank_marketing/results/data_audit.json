@@ -1,0 +1,63 @@
+{
+  "checks": {
+    "cobertura_completa": true,
+    "csv_preserva_valores_numericamente": true,
+    "cv_cobertura_y_separacion_verificadas": true,
+    "estratificacion_verificada": true,
+    "filas_completas_disjuntas": true,
+    "indices_disjuntos": true,
+    "predictores_disjuntos": true
+  },
+  "deduplication": "Duplicados de las 18 columnas originales; conservar primera aparicion.",
+  "models_trained": false,
+  "seed": 42,
+  "source_row_id": "Indice original desde cero, sin contar cabecera. NO es predictor.",
+  "status": "PASS",
+  "summary": [
+    {
+      "celdas_nulas": 0,
+      "columnas_originales": 21,
+      "conjunto": "original",
+      "duplicados_eliminados_en_esta_etapa": 0,
+      "duplicados_exactos_presentes": 12,
+      "filas": 41188,
+      "negativos": 36548,
+      "porcentaje_positivos": 11.26541711178013,
+      "positivos": 4640
+    },
+    {
+      "celdas_nulas": 0,
+      "columnas_originales": 21,
+      "conjunto": "deduplicado",
+      "duplicados_eliminados_en_esta_etapa": 12,
+      "duplicados_exactos_presentes": 0,
+      "filas": 41176,
+      "negativos": 36537,
+      "porcentaje_positivos": 11.266271614532737,
+      "positivos": 4639
+    },
+    {
+      "celdas_nulas": 0,
+      "columnas_originales": 21,
+      "conjunto": "train",
+      "duplicados_eliminados_en_esta_etapa": 0,
+      "duplicados_exactos_presentes": 0,
+      "filas": 32940,
+      "negativos": 29229,
+      "porcentaje_positivos": 11.265938069216757,
+      "positivos": 3711
+    },
+    {
+      "celdas_nulas": 0,
+      "columnas_originales": 21,
+      "conjunto": "test",
+      "duplicados_eliminados_en_esta_etapa": 0,
+      "duplicados_exactos_presentes": 0,
+      "filas": 8236,
+      "negativos": 7308,
+      "porcentaje_positivos": 11.267605633802816,
+      "positivos": 928
+    }
+  ],
+  "test_policy": "Solo creado y verificado en 01. No cargar en 02-04 ni al seleccionar umbrales."
+}

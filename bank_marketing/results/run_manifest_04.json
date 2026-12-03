@@ -1,0 +1,161 @@
+{
+  "effective_estimator_parameters": {
+    "LR": {
+      "C": 1.0,
+      "class_weight": null,
+      "dual": false,
+      "fit_intercept": true,
+      "intercept_scaling": 1,
+      "l1_ratio": null,
+      "max_iter": 1000,
+      "multi_class": "deprecated",
+      "n_jobs": null,
+      "penalty": "l2",
+      "random_state": 42,
+      "solver": "lbfgs",
+      "tol": 0.0001,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "XGB": {
+      "base_score": null,
+      "booster": null,
+      "callbacks": null,
+      "colsample_bylevel": null,
+      "colsample_bynode": null,
+      "colsample_bytree": 0.9,
+      "device": "cpu",
+      "early_stopping_rounds": null,
+      "enable_categorical": false,
+      "eval_metric": "aucpr",
+      "feature_types": null,
+      "gamma": null,
+      "grow_policy": null,
+      "importance_type": null,
+      "interaction_constraints": null,
+      "learning_rate": 0.05,
+      "max_bin": null,
+      "max_cat_threshold": null,
+      "max_cat_to_onehot": null,
+      "max_delta_step": null,
+      "max_depth": 4,
+      "max_leaves": null,
+      "min_child_weight": null,
+      "missing": "nan",
+      "monotone_constraints": null,
+      "multi_strategy": null,
+      "n_estimators": 300,
+      "n_jobs": 1,
+      "num_parallel_tree": null,
+      "objective": "binary:logistic",
+      "random_state": 42,
+      "reg_alpha": null,
+      "reg_lambda": null,
+      "sampling_method": null,
+      "scale_pos_weight": null,
+      "subsample": 0.9,
+      "tree_method": null,
+      "validate_parameters": null,
+      "verbosity": null
+    }
+  },
+  "execution_settings": {
+    "threadpool_limit": 1,
+    "xgb_device": "cpu",
+    "xgb_n_jobs": 1
+  },
+  "holdout_guard_active": true,
+  "n_metric_rows_test": 0,
+  "n_new_metric_rows_cv": 100,
+  "n_oof_rows": 658800,
+  "n_total_metric_rows_cv": 300,
+  "next_stage": "05_threshold tras confirmar salida y resolver decisiones de umbral pendientes.",
+  "output_sha256": {
+    "results/metrics_raw.csv": "2c811a7ebf078c23d7d3ffa7212243d9dc3f0b89f1c95ec8ecb198ec829dc5c2",
+    "results/oof/smote_predictions.csv": "37be61d7293f91c1b92fa833550885e411a37f17aa32e651f6f1ad5dcd353820",
+    "results/smote_fold_audit.csv": "cab98cd23ee26ee6a4c8cf2ed73174998d877d21a30fa93ca3eb901ad046fbcb",
+    "results/smote_metrics.csv": "42473ebdd78e8991b4cbde410c2da4b22544c5a79d8e5bbbd5a97a4faf221cc6",
+    "results/tables/baseline_class_weights_smote.csv": "d18b5ded1d26d9fdbbbb7146ff6453984114d90543ad814ef68e17f578f7471f",
+    "results/tables/smote_cv_summary.csv": "3278ce3c8e420f27ec8591d6e2e7c72f808907f713cded2410b078ca78cd51ca"
+  },
+  "parameters_from_brief": {
+    "LR": {
+      "max_iter": 1000,
+      "random_state": 42,
+      "solver": "lbfgs"
+    },
+    "XGB": {
+      "colsample_bytree": 0.9,
+      "eval_metric": "aucpr",
+      "learning_rate": 0.05,
+      "max_depth": 4,
+      "n_estimators": 300,
+      "random_state": 42,
+      "subsample": 0.9
+    }
+  },
+  "pipeline_order": [
+    "OrdinalEncoder",
+    "SMOTENC",
+    "OneHotEncoder_and_StandardScaler_LR_only",
+    "model"
+  ],
+  "previous_metrics_bytes_preserved": true,
+  "previous_metrics_sha256": "b3c3828d687a096575812db940afe443c6804576565d4b914958dad70543912c",
+  "resampling_equal_between_models_verified": true,
+  "run_signature": {
+    "machine": "AMD64",
+    "packages": {
+      "imbalanced-learn": "0.12.4",
+      "joblib": "1.4.2",
+      "numpy": "1.26.4",
+      "pandas": "2.2.3",
+      "python-dateutil": "2.9.0.post0",
+      "pytz": "2024.2",
+      "scikit-learn": "1.5.2",
+      "scipy": "1.14.1",
+      "six": "1.16.0",
+      "threadpoolctl": "3.5.0",
+      "tzdata": "2024.2",
+      "xgboost": "2.1.4"
+    },
+    "platform": "Windows",
+    "python": "3.12.10",
+    "script_sha256": "23cfe8bbe40386045276307d89b2b514578df024e135365c53c18dea3355ca7c",
+    "stage03_manifest_sha256": "fc4ade2fdd8f308c8baf50f2f7d7b093346692b9374b0e445a538bcd1716e194",
+    "weekend_decision": {
+      "approved_by": "usuario",
+      "date": "2026-11-09",
+      "message": "si confirmo",
+      "treatment": "categorical_during_SMOTENC; binary_0_1_to_model"
+    }
+  },
+  "sampler_defaults_explicated": [
+    "sampling_strategy=auto",
+    "k_neighbors=5"
+  ],
+  "sampler_parameters": {
+    "k_neighbors": 5,
+    "random_state": 42,
+    "sampling_strategy": "auto"
+  },
+  "seeds_executed": {
+    "LR": 42,
+    "SMOTENC": 42,
+    "XGB": 42,
+    "numpy": 42,
+    "python_random": 42
+  },
+  "stage": "04_smote",
+  "status": "PASS",
+  "summary_std_ddof": 1,
+  "test_access_attempts": [],
+  "threshold": 0.5,
+  "weekend_decision": {
+    "approved_by": "usuario",
+    "date": "2026-11-09",
+    "message": "si confirmo",
+    "treatment": "categorical_during_SMOTENC; binary_0_1_to_model"
+  },
+  "zero_division": 0
+}

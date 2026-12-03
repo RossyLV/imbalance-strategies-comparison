@@ -1,0 +1,5 @@
+conjunto,filas,columnas_originales,negativos,positivos,porcentaje_positivos,celdas_nulas,duplicados_exactos_presentes,duplicados_eliminados_en_esta_etapa
+original,41188,21,36548,4640,11.265417111780129,0,12,0
+deduplicado,41176,21,36537,4639,11.266271614532737,0,0,12
+train,32940,21,29229,3711,11.265938069216757,0,0,0
+test,8236,21,7308,928,11.267605633802816,0,0,0

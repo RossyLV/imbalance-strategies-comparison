@@ -1,0 +1,75 @@
+{
+  "excluded_from_predictors": [
+    "source_row_id",
+    "Subscribed"
+  ],
+  "features": {
+    "binary": [
+      "contact_cellular"
+    ],
+    "categorical_nominal": [
+      "job",
+      "marital",
+      "education",
+      "default",
+      "housing",
+      "loan",
+      "month",
+      "day_of_week",
+      "poutcome"
+    ],
+    "numeric": [
+      "age",
+      "duration",
+      "campaign",
+      "pdays",
+      "previous",
+      "emp_var_rate",
+      "cons_price_idx",
+      "cons_conf_idx",
+      "euribor3m",
+      "nr_employed"
+    ]
+  },
+  "machine": "AMD64",
+  "next_stage": "02_baseline, solo tras confirmacion del usuario",
+  "output_sha256": {
+    "data/cv_splits.json": "e101bd80d1c1a749283041860bde568ee886f877c3de0ee58821a22207cc1514",
+    "data/split_manifest.csv": "2934138866d37856bbae84c47b28f0f18c61738bae6733ccd5766828b4ab726d",
+    "data/test.csv": "857f5bb566858a5cb7e851663a3d209b34cbf5fb2d2ebb2f2ec1b168bad2b9bf",
+    "data/train.csv": "cd913f0f9c84c92c07853d1b72674eb134ce3a045536596c9c8ea3fccd3796da",
+    "results/data_audit.json": "492051e791054850e71e89e7e482910835b30510bd1a535af678e7319761122f",
+    "results/tables/T1_dataset.csv": "eeaa07adf17361ba5e6b00fe49138471c0738e7337a828cad7ed4f90928da3a9"
+  },
+  "packages": {
+    "joblib": "1.4.2",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "python-dateutil": "2.9.0.post0",
+    "pytz": "2024.2",
+    "scikit-learn": "1.5.2",
+    "scipy": "1.14.1",
+    "six": "1.16.0",
+    "threadpoolctl": "3.5.0",
+    "tzdata": "2024.2"
+  },
+  "platform": "Windows",
+  "protocol": "Brief v2.0; solo etapa de preparacion",
+  "python": "3.12.10",
+  "requirements_sha256": "0955705f67b76807b01b62a9424e82c8af9545c5eeb6eedaf89ea0a0c79b59c1",
+  "script_sha256": "c1a5690688d6834fcb9600b0f2697de7a8c98a5d3730f421c10ec78d5a521c23",
+  "seeds_executed": {
+    "cv": 42,
+    "holdout": 42,
+    "numpy": 42,
+    "python_random": 42
+  },
+  "source_sha256": "175f60d3b3cf4aee17464c596ffed196f08d706b0855e55ca6b514ab81aba622",
+  "split": {
+    "n_repeats": 5,
+    "n_splits": 5,
+    "stratify": "Subscribed",
+    "test_size": 0.2
+  },
+  "stage": "01_load_eda"
+}

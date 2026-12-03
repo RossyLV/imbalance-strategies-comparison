@@ -1,0 +1,73 @@
+{
+  "blocked_attempts": [],
+  "bootstrap_rejected_single_class_draws": 0,
+  "decision": {
+    "approved_by": "usuario",
+    "bootstrap": "ordinary_paired_same_indices_seed_42",
+    "bootstrap_repetitions": 2000,
+    "ci": "percentile_95_linear",
+    "date": "2026-11-11",
+    "holm": "five_comparisons_per_model_and_variant",
+    "mcnemar": "exact_two_sided",
+    "nadeau_bengio": "auc_pr_factor_1_over_25_plus_1_over_4_df_24"
+  },
+  "input_sha256": {
+    "results/metrics_raw.csv": "ecfa7a5414fbabf2ee8d3595b896933bdb1be85aeebde0444287f4bc61f01027",
+    "results/predictions/test_predictions.csv": "100bf8e3bdc03dcbf510e6964c857c14d4ddaa93bd554a453c82bd8c569e8efd"
+  },
+  "models_loaded": 0,
+  "next_stage": "08_tables",
+  "output_sha256": {
+    "results/figures/F6_auc_pr_ci.png": "082018b2bf2022da175f5eac8b2f465e346570ad13c61988105dd4e1bab57dfb",
+    "results/stats_raw.csv": "a38bfa489815e1ec6797e68785aabd9658cecce257f32c4e5d19c4e6573ece44",
+    "results/tables/T4_bootstrap_ci.csv": "fe18901a37b6415ab9e0b1cac79525208afc1ff2a56aca5cad8ec8fd3334907c",
+    "results/tables/T5_mcnemar.csv": "bc923c0c4c98ba77421a2cc0d04d4af644e1e014c14b2748dfac98d913a009cd",
+    "results/tables/T6_nadeau_bengio.csv": "fcdb75966c0cfc18d33eba78518184d6eae0492d9cba911d963ea8f5b5aa2eec"
+  },
+  "raw_rows": {
+    "bootstrap": 144000,
+    "mcnemar": 164720,
+    "nadeau_bengio": 500,
+    "total": 309220
+  },
+  "run_signature": {
+    "machine": "AMD64",
+    "packages": {
+      "cloudpickle": "3.1.0",
+      "contourpy": "1.3.0",
+      "cycler": "0.12.1",
+      "fonttools": "4.54.1",
+      "imbalanced-learn": "0.12.4",
+      "joblib": "1.4.2",
+      "kiwisolver": "1.4.7",
+      "llvmlite": "0.43.0",
+      "matplotlib": "3.9.2",
+      "numba": "0.60.0",
+      "numpy": "1.26.4",
+      "packaging": "24.1",
+      "pandas": "2.2.3",
+      "pillow": "11.0.0",
+      "pyparsing": "3.2.0",
+      "python-dateutil": "2.9.0.post0",
+      "pytz": "2024.2",
+      "scikit-learn": "1.5.2",
+      "scipy": "1.14.1",
+      "shap": "0.46.0",
+      "six": "1.16.0",
+      "slicer": "0.0.8",
+      "threadpoolctl": "3.5.0",
+      "tqdm": "4.66.5",
+      "tzdata": "2024.2",
+      "xgboost": "2.1.4"
+    },
+    "platform": "Windows",
+    "python": "3.12.10",
+    "requirements_sha256": "dbb96622e8eb27ac7e0404a744d77bdab5b8a7d35aa51920007121959a00a097",
+    "script_sha256": "d86015b1e103a72099bb199a4ed8cb8acc4acf3cf84a76e2e35043d786abfe6c",
+    "stage05_manifest_sha256": "fe06d23a0da49164de9ebf1f4c40f5b179a0e30ff3a41b8b0f202056255affe2",
+    "stage06_manifest_sha256": "e5e7edb8eb3453af552ccd5fbe1c4aecfea6a0b97f220dd669ad5a30c069628b"
+  },
+  "stage": "07_stats",
+  "status": "PASS",
+  "test_csv_open_count": 0
+}

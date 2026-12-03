@@ -1,0 +1,13 @@
+# Entorno de la etapa 01: Python 3.12.x (64 bits).
+# Incluye dependencias transitivas fijadas. Las etapas siguientes ampliaran
+# este archivo tras comprobar su compatibilidad; aun no se entrenan modelos.
+numpy==1.26.4
+pandas==2.2.3
+scipy==1.14.1
+scikit-learn==1.5.2
+joblib==1.4.2
+threadpoolctl==3.5.0
+python-dateutil==2.9.0.post0
+pytz==2024.2
+tzdata==2024.2
+six==1.16.0

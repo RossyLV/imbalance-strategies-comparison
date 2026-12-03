@@ -1,0 +1,13 @@
+modelo,variante,escenario_a,escenario_b,spearman_rho,p_value_descriptive,n_variables,inferential_use
+LR,con_duration,baseline,class_weights,0.94887218045112776,1.8821698161170056e-10,20,False
+LR,con_duration,baseline,smote,0.75639097744360906,0.00011384195119063904,20,False
+LR,con_duration,class_weights,smote,0.76390977443609032,8.8472556395281481e-05,20,False
+LR,sin_duration,baseline,class_weights,0.97017543859649114,6.748959468606627e-12,19,False
+LR,sin_duration,baseline,smote,0.59649122807017541,0.0070225216544530988,19,False
+LR,sin_duration,class_weights,smote,0.59649122807017541,0.0070225216544530988,19,False
+XGB,con_duration,baseline,class_weights,0.95789473684210535,3.3896667468064152e-11,20,False
+XGB,con_duration,baseline,smote,0.69172932330827053,0.00072848452983145459,20,False
+XGB,con_duration,class_weights,smote,0.71578947368421042,0.00038691327846311315,20,False
+XGB,sin_duration,baseline,class_weights,0.93333333333333335,5.5437287460925893e-09,19,False
+XGB,sin_duration,baseline,smote,0.078947368421052641,0.74801093429894228,19,False
+XGB,sin_duration,class_weights,smote,0.089473684210526302,0.71566274884316461,19,False

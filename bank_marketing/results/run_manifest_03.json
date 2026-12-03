@@ -1,0 +1,78 @@
+{
+  "baseline_bytes_preserved": true,
+  "baseline_metrics_sha256": "1365a30108dafcf5d3f2bf647e16372dd49e1da2df1c01fccb41d298ad30cd35",
+  "execution_settings": {
+    "threadpool_limit": 1,
+    "xgb_device": "cpu",
+    "xgb_n_jobs": 1
+  },
+  "holdout_guard_active": true,
+  "n_metric_rows_test": 0,
+  "n_new_metric_rows_cv": 100,
+  "n_oof_rows": 658800,
+  "n_total_metric_rows_cv": 200,
+  "next_stage": "04_smote, tras confirmacion del usuario.",
+  "output_sha256": {
+    "results/class_weights_fold_audit.csv": "348e5a312a02ed19930dbccf19bb6f859a7e4470bb93e1b9d96b8f4b0703cc25",
+    "results/class_weights_metrics.csv": "461db8b10096b25b8dcfb0f1a62867d41b01a2ccd2a233c57fdd9811de03ed8a",
+    "results/metrics_raw.csv": "b3c3828d687a096575812db940afe443c6804576565d4b914958dad70543912c",
+    "results/oof/class_weights_predictions.csv": "5513de33e9c7ef9b283b60714e8ea958be7e442f81e3a21c4cfd12730e43bd3d",
+    "results/tables/baseline_vs_class_weights.csv": "3ae19f637a03fbaa04c66828ee9f0b4b596059e867e45631f7ad32326dab6c44",
+    "results/tables/class_weights_cv_summary.csv": "2f295e25d41ee27527c03ff8a73396dd04dc97c6dfdb5022d4c8747229beafee"
+  },
+  "parameters_from_brief": {
+    "LR": {
+      "class_weight": "balanced",
+      "max_iter": 1000,
+      "random_state": 42,
+      "solver": "lbfgs"
+    },
+    "XGB": {
+      "colsample_bytree": 0.9,
+      "eval_metric": "aucpr",
+      "learning_rate": 0.05,
+      "max_depth": 4,
+      "n_estimators": 300,
+      "random_state": 42,
+      "scale_pos_weight": "negativos_fit/positivos_fit",
+      "subsample": 0.9
+    }
+  },
+  "run_signature": {
+    "machine": "AMD64",
+    "packages": {
+      "imbalanced-learn": "0.12.4",
+      "joblib": "1.4.2",
+      "numpy": "1.26.4",
+      "pandas": "2.2.3",
+      "python-dateutil": "2.9.0.post0",
+      "pytz": "2024.2",
+      "scikit-learn": "1.5.2",
+      "scipy": "1.14.1",
+      "six": "1.16.0",
+      "threadpoolctl": "3.5.0",
+      "tzdata": "2024.2",
+      "xgboost": "2.1.4"
+    },
+    "platform": "Windows",
+    "python": "3.12.10",
+    "script_sha256": "5830ae176f4b286b47b7ef5db2275306599ac191ec25bd51b9ff9ab61d3f0583",
+    "stage02_manifest_sha256": "f0078c1f3628bcfe19a45d09cc6c79a98322a2f6f4811de65b9ab8de34c2e54c"
+  },
+  "seeds_executed": {
+    "LR": 42,
+    "XGB": 42,
+    "numpy": 42,
+    "python_random": 42
+  },
+  "stage": "03_class_weights",
+  "status": "PASS",
+  "summary_std_ddof": 1,
+  "test_access_attempts": [],
+  "threshold": 0.5,
+  "weight_formulas": {
+    "LR": "n_fit/(2*n_clase_fit)",
+    "XGB": "negativos_fit/positivos_fit"
+  },
+  "zero_division": 0
+}

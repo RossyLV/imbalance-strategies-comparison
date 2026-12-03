@@ -1,0 +1,2 @@
+# El paso 07 usa scipy y matplotlib ya fijados anteriormente.
+-r requirements_06.txt

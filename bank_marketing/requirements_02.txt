@@ -1,0 +1,6 @@
+# Conserva intactas las versiones de la etapa 01.
+-r requirements.txt
+imbalanced-learn==0.12.4
+xgboost==2.1.4
+# Dependencia de la rueda de XGBoost en Linux x86_64; no se instala en Windows.
+nvidia-nccl-cu12==2.23.4; platform_system == "Linux" and platform_machine == "x86_64"

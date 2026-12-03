@@ -1,0 +1,4 @@
+escenario,cv_auc_pr_mean,cv_auc_pr_sample_std,cv_fold_count,scenario_order,selected
+baseline,0.66996484830250003,0.014132332552409388,25,0,True
+class_weights,0.66524212555663209,0.01500868448320063,25,1,False
+smote,0.63669735863549159,0.01730307007983151,25,2,False
