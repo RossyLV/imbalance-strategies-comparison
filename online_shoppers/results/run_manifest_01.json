@@ -1,0 +1,72 @@
+{
+  "excluded_from_predictors": [
+    "source_row_id",
+    "Revenue"
+  ],
+  "features": {
+    "binary": [
+      "Weekend"
+    ],
+    "categorical_nominal": [
+      "Month",
+      "VisitorType",
+      "OperatingSystems",
+      "Browser",
+      "Region",
+      "TrafficType"
+    ],
+    "numeric": [
+      "Administrative",
+      "Administrative_Duration",
+      "Informational",
+      "Informational_Duration",
+      "ProductRelated",
+      "ProductRelated_Duration",
+      "BounceRates",
+      "ExitRates",
+      "PageValues",
+      "SpecialDay"
+    ]
+  },
+  "machine": "AMD64",
+  "next_stage": "02_baseline, solo tras confirmacion del usuario",
+  "output_sha256": {
+    "data/cv_splits.json": "a27f863afecb1003f3045bd9cc2e502fefd6fa4b613d53fddbe97b82ac1158cc",
+    "data/split_manifest.csv": "1b6150b290c28ff0d40633efcff36560b8b1d03c4783c0e4036ed702e8b49b3b",
+    "data/test.csv": "ce5a8a29ea668a61aed006018fc09b449b41585376e7c6f5fded906800ca3188",
+    "data/train.csv": "6b69da63c759b26e387abdcb94c16ef901e03b9bc8ceb519dfa442948c04272d",
+    "results/data_audit.json": "6cf42016ad93ee2b712ffed7df2b14979ba8f66914d03e7f3421179fcfec175e",
+    "results/tables/T1_dataset.csv": "8c6e68b579dac4e711f8a5cc9ff4a8cb039b7cc1fd12d68ad3fcdd80bc52841a"
+  },
+  "packages": {
+    "joblib": "1.4.2",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "python-dateutil": "2.9.0.post0",
+    "pytz": "2024.2",
+    "scikit-learn": "1.5.2",
+    "scipy": "1.14.1",
+    "six": "1.16.0",
+    "threadpoolctl": "3.5.0",
+    "tzdata": "2024.2"
+  },
+  "platform": "Windows",
+  "protocol": "Brief v2.0; solo etapa de preparacion",
+  "python": "3.12.10",
+  "requirements_sha256": "0955705f67b76807b01b62a9424e82c8af9545c5eeb6eedaf89ea0a0c79b59c1",
+  "script_sha256": "933715b07c1723341759b20cea4d00a691bb632365c973be29f2f8ffe9486387",
+  "seeds_executed": {
+    "cv": 42,
+    "holdout": 42,
+    "numpy": 42,
+    "python_random": 42
+  },
+  "source_sha256": "b3055ee355f59134d851d32641183cb4a8b45def7124d2f50442a042f358e0d9",
+  "split": {
+    "n_repeats": 5,
+    "n_splits": 5,
+    "stratify": "Revenue",
+    "test_size": 0.2
+  },
+  "stage": "01_load_eda"
+}

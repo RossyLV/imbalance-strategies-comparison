@@ -1,0 +1,80 @@
+{
+  "best_xgb_scenario_for_F5": "baseline",
+  "decision": {
+    "aggregation": "sum_signed_onehot_shap_per_observation_then_mean_absolute",
+    "approved_by": "usuario",
+    "background": "200_stratified_train_rows_seed_42",
+    "best_xgb": "max_cv_mean_auc_pr_then_min_sample_std_then_fixed_scenario_order",
+    "date": "2026-11-11",
+    "message": "si, lo necesario para presentar un buen proyecto de tesis",
+    "models": [
+      "LR",
+      "XGB"
+    ],
+    "scenarios": [
+      "baseline",
+      "class_weights",
+      "smote"
+    ],
+    "test_role": "explanation_only_without_Revenue"
+  },
+  "frozen_predictions_preserved_sha256": "b3ab0c0b0466f09c82ea327295ce7e213ae652c48172420fc19d7b91a8af0657",
+  "metrics_raw_preserved_sha256": "4456aef72cd74e400ee38e0201b276add64b0227a983ad1271a32a1fa732a055",
+  "models_explained": 12,
+  "n_test_rows_explained_per_model": 2441,
+  "next_stage": "07_stats tras resolver decisiones estadísticas pendientes",
+  "original_csv_attempts": [],
+  "output_sha256": {
+    "results/figures/F3_shap_LR.png": "0c806a2041279ddd83436e615bb0baca0344532d09478894f7f0cb7a199e7abf",
+    "results/figures/F4_shap_XGB.png": "0e584f3e60ec31e40a658358eb08e4d9ee88988bb8a9afe23a0867effac017dd",
+    "results/figures/F5_PageValues_dependence.png": "20f0d1cd2b9070a77893800e589372a312e9707c2ff2494f43b6dc815b5c0cea",
+    "results/shap/background_train_ids.csv": "3ec5eac3a843d325d4739f9d1c59daee50d425888c94a9cc4f29663fc0692af1",
+    "results/shap/shap_expected_values.csv": "9389eefa6658d90db0f7bc379dffd679805a58cba899330b11b2f5d64a4ebe3e",
+    "results/shap/shap_feature_mapping.csv": "4f72f07f264aeba9c57697ec6072ffd208ca1201f782d161abdda5e7d955b719",
+    "results/shap/shap_grouped_values.csv": "ffb9752c7a13e4850bcd5ce230e71a42059f6f6e35290f616ae3e32cad0ad36f",
+    "results/tables/shap_best_xgb_scenario.csv": "e74ace5f2480ab397b2334075e3267ad9e714676bc9344c877d5155b830659f4",
+    "results/tables/shap_importance.csv": "a79ce64b210345c1daacc3243f6ddbb50e0dbd8987f5d3ed71a4c036fd8c01e6",
+    "results/tables/shap_rank_correlations.csv": "f1031f8c8e0a8c1a0b29a5de3902c49a7ae06fdbcb143290371f62b4f21d0175"
+  },
+  "run_signature": {
+    "machine": "AMD64",
+    "packages": {
+      "cloudpickle": "3.1.0",
+      "contourpy": "1.3.0",
+      "cycler": "0.12.1",
+      "fonttools": "4.54.1",
+      "imbalanced-learn": "0.12.4",
+      "joblib": "1.4.2",
+      "kiwisolver": "1.4.7",
+      "llvmlite": "0.43.0",
+      "matplotlib": "3.9.2",
+      "numba": "0.60.0",
+      "numpy": "1.26.4",
+      "packaging": "24.1",
+      "pandas": "2.2.3",
+      "pillow": "11.0.0",
+      "pyparsing": "3.2.0",
+      "python-dateutil": "2.9.0.post0",
+      "pytz": "2024.2",
+      "scikit-learn": "1.5.2",
+      "scipy": "1.14.1",
+      "shap": "0.46.0",
+      "six": "1.16.0",
+      "slicer": "0.0.8",
+      "threadpoolctl": "3.5.0",
+      "tqdm": "4.66.5",
+      "tzdata": "2024.2",
+      "xgboost": "2.1.4"
+    },
+    "platform": "Windows",
+    "python": "3.12.10",
+    "requirements_sha256": "094aaf975481298c45f35284775f879d736d3ffdb09afe4f97e47edb774aebbe",
+    "script_sha256": "2bcee6d514240f9406de42acea78effb47c574c1b617ef17a9ce3a2b23817201",
+    "stage05_manifest_sha256": "2efe3d88543b5eefab0c5eaed0f771f09de2352af462a4a4d49e04cb58b2d9a7"
+  },
+  "stage": "06_shap",
+  "status": "PASS",
+  "test_labels_used": false,
+  "test_open_count": 1,
+  "test_sha256": "ce5a8a29ea668a61aed006018fc09b449b41585376e7c6f5fded906800ca3188"
+}
